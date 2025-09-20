@@ -1,6 +1,7 @@
 package domina.springboot.verduleria.back;
 
 import java.net.URI;
+import java.security.Principal;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -31,8 +32,8 @@ public class VerduleriaController {
 	}
 
 	@GetMapping("/{id}")
-	private ResponseEntity<Verdura> findById(@PathVariable Long id) {
-		Optional<Verdura> verduraOptional = verduleriaRepository.findById(id);
+	private ResponseEntity<Verdura> findById(@PathVariable Long id, Principal principal) {
+		Optional<Verdura> verduraOptional = verduleriaRepository.findByIdAndOwner(id, principal.getName());
 		if (verduraOptional.isPresent()) {
 			return ResponseEntity.ok(verduraOptional.get());
 		} else {
@@ -41,15 +42,18 @@ public class VerduleriaController {
 	}
 	
 	@PostMapping()
-	private ResponseEntity<Verdura> create(@RequestBody Verdura nuevaVerdura, UriComponentsBuilder ucb) {
+	private ResponseEntity<Verdura> create(@RequestBody Verdura nuevaVerdura, UriComponentsBuilder ucb,
+                                           Principal principal) {
+        nuevaVerdura.setOwner(principal.getName());
 		Verdura verdura = verduleriaRepository.save(nuevaVerdura);
 		URI uriVerdura = ucb.path("verduras/{id}").buildAndExpand(verdura.getId()).toUri();
 		return ResponseEntity.status(HttpStatus.CREATED).location(uriVerdura).body(verdura);
 	}
 
 	@GetMapping
-	private ResponseEntity<Page<Verdura>> findAll(Pageable pageable) {
-		Page<Verdura> pag = verduleriaRepository.findAll(PageRequest.of(pageable.getPageNumber(),
+	private ResponseEntity<Page<Verdura>> findAll(Pageable pageable, Principal principal) {
+		Page<Verdura> pag = verduleriaRepository.findByOwner(principal.getName(),
+                PageRequest.of(pageable.getPageNumber(),
 				pageable.getPageSize(), pageable.getSortOr(Sort.by(Direction.ASC, "precio"))));
 		return ResponseEntity.ok(pag);
 	}

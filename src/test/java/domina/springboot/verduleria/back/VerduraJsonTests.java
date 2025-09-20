@@ -13,7 +13,7 @@ import org.springframework.boot.test.json.ObjectContent;
 @JsonTest
 public class VerduraJsonTests {
 
-	private static final Verdura REMOLACHA = new Verdura(1000, "Remolacha", 4.52, false);
+	private static final Verdura REMOLACHA = new Verdura(1000, "Remolacha", 4.52, false, "carmen");
 
 	private static final String JSON_REMOLACHA = """
 			{
