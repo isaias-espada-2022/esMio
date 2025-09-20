@@ -87,7 +87,7 @@ public class VerduleriaRestTests {
 	@DirtiesContext
 	void crearRemolachaTest() {
         HttpHeaders headers = loguear();     
-		Verdura remolacha = new Verdura(0, "Remolacha", 4.52, false);
+		Verdura remolacha = new Verdura(0, "Remolacha", 4.52, false, "carmen");
 
 		HttpEntity<Verdura> requestEntity = new HttpEntity<>(remolacha, headers);
         ResponseEntity<Verdura> createResponse = restTemplate.exchange("/verduras", HttpMethod.POST, requestEntity, Verdura.class);

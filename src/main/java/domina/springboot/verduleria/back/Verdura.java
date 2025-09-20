@@ -16,15 +16,25 @@ public class Verdura {
 	private String nombre;
 	private Double precio;
 	private boolean troceable;
+    private String owner;
 
-	public Verdura() {
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public Verdura() {
 	}
 
-	public Verdura(long id, String nombre, Double precio, boolean troceable) {
+	public Verdura(long id, String nombre, Double precio, boolean troceable, String owner) {
 		this.id = id;
 		this.nombre = nombre;
 		this.precio = precio;
 		this.troceable = troceable;
+        this.owner = owner;
 	}
 
 	public long getId() {
